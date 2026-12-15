@@ -15,7 +15,8 @@ M = {
    "subtitle": ("Masterpieces and your own photos cut into jigsaw pieces — piece them back together against the clock.",
                 "Kiệt tác và ảnh của bạn được cắt thành mảnh ghép — ghép lại thật nhanh trước đồng hồ."),
    "ctaLibrary": ("Renaissance library", "Thư viện Phục Hưng"), "ctaUpload": ("Use my photo", "Dùng ảnh của tôi"),
-   "featured": ("Masterpieces", "Kiệt tác"), "seeAll": ("See all 20", "Xem cả 20 tranh"),
+   "badge": ("Creative playground", "Sân chơi sáng tạo"),
+   "featured": ("Masterpieces", "Kiệt tác"), "seeAll": ("See all {count}", "Xem cả {count} tranh"),
    "how1": ("Pick a painting or upload a photo. Keep it as it is, or turn it into pixel art.", "Chọn một bức tranh hoặc tải ảnh lên. Giữ nguyên ảnh gốc hoặc đổi sang pixel art."),
    "how2": ("Choose pieces, square or jigsaw, and a difficulty. Then race the clock.", "Chọn số mảnh, mảnh vuông hay jigsaw và độ khó. Rồi đua với đồng hồ."),
    "how3": ("Answer the art quiz, share your time and challenge friends.", "Trả lời quiz nghệ thuật, chia sẻ thành tích và thách đấu bạn bè."),
@@ -24,7 +25,9 @@ M = {
    "joinHint": ("Enter the 6-character code a friend sent you.", "Nhập mã 6 ký tự bạn bè gửi cho bạn."), "join": ("Go", "Vào")},
  "library": {
    "title": ("Renaissance library", "Thư viện Phục Hưng"),
-   "subtitle": ("20 public-domain masterpieces, each with its own quiz.", "20 kiệt tác thuộc phạm vi công cộng, mỗi tranh có bộ câu hỏi riêng."),
+   "subtitle": ("{count} public-domain masterpieces, each with its own quiz.", "{count} kiệt tác thuộc phạm vi công cộng, mỗi tranh có bộ câu hỏi riêng."),
+   "unavailable": ("Coming back soon", "Tranh đang được cập nhật"),
+   "unavailableHint": ("Pick another painting for now", "Bạn chọn tranh khác nhé"),
    "difficulty": {"easy": ("Relaxed", "Nhẹ nhàng"), "medium": ("Medium", "Vừa phải"), "hard": ("Tricky", "Khó nhằn"), "expert": ("Fiendish", "Cực khó")}},
  "upload": {
    "title": ("Use my photo", "Dùng ảnh của tôi"),
@@ -40,12 +43,6 @@ M = {
    "loginForCloud": ("Sign in to keep your photos across devices.", "Đăng nhập để giữ ảnh trên mọi thiết bị."),
    "save": ("Save and set up puzzle", "Lưu và thiết lập ván chơi"), "saving": ("Saving…", "Đang lưu…")},
  "setup": {
-   "noSource": ("Pick a painting from the library first.", "Hãy chọn một bức tranh trong thư viện trước."),
-   "error": {
-     "missing-library-image": ("This painting has not been downloaded on the server yet. The site owner needs to run:", "Máy chủ chưa tải bức tranh này. Quản trị viên cần chạy:"),
-     "not-found": ("Picture not found.", "Không tìm thấy ảnh."),
-     "login-required": ("Sign in to open pictures saved in your account.", "Đăng nhập để mở ảnh lưu trong tài khoản."),
-     "load-failed": ("The picture could not be loaded.", "Không tải được ảnh.")},
    "gridInfo": ("{rows} × {cols} = {pieces} pieces · {w} × {h} cells", "{rows} × {cols} = {pieces} mảnh · {w} × {h} ô màu"),
    "gridInfoPhoto": ("{rows} × {cols} = {pieces} pieces", "{rows} × {cols} = {pieces} mảnh"),
    "style": ("Picture style", "Kiểu tranh"),
@@ -78,12 +75,6 @@ M = {
    "notYet": ("Not quite right yet — keep going!", "Chưa đúng hết — cố lên!"),
    "leaveConfirm": ("Leave the puzzle? You can continue later, but it will no longer count for rankings.",
                     "Rời ván chơi? Bạn có thể chơi tiếp sau, nhưng ván này sẽ không được xếp hạng."),
-   "errors": {
-     "no-config": ("No puzzle was set up. Pick a picture first.", "Chưa thiết lập ván chơi. Hãy chọn ảnh trước."),
-     "missing-library-image": ("This painting has not been downloaded on the server yet. The site owner needs to run:", "Máy chủ chưa tải bức tranh này. Quản trị viên cần chạy:"),
-     "not-found": ("Picture not found.", "Không tìm thấy ảnh."),
-     "login-required": ("Sign in to open pictures saved in your account.", "Đăng nhập để mở ảnh lưu trong tài khoản."),
-     "load-failed": ("The puzzle could not be loaded.", "Không tải được ván chơi.")},
    "home": ("Home", "Trang chủ"), "quizTitle": ("Art quiz", "Câu đố nghệ thuật"), "back": ("Leave", "Thoát"),
    "moves": ("{n} moves", "{n} nước"), "peek": ("Peek at the original", "Xem ảnh gốc"),
    "peekHelp": ("Press and hold to see the original", "Nhấn giữ để xem ảnh gốc"),
@@ -160,6 +151,27 @@ M = {
    "delete": ("You can delete photos at any time and delete your account (with all data) from the “Me” page.",
               "Bạn có thể xoá ảnh bất kỳ lúc nào và xoá tài khoản (kèm toàn bộ dữ liệu) ở trang “Tôi”."),
    "analytics": ("This site uses no advertising or tracking cookies.", "Trang này không dùng quảng cáo hay cookie theo dõi.")},
+ "loading": {"text": ("Getting your puzzle ready…", "Đang chuẩn bị tranh ghép…")},
+ "problems": {
+   "missing-library-image": {
+     "title": ("This painting is being touched up", "Bức tranh này đang được cập nhật"),
+     "text": ("It will be back soon. In the meantime, pick another one from the library.", "Tranh sẽ sớm quay lại. Trong lúc chờ, bạn chọn một bức khác trong thư viện nhé.")},
+   "not-found": {
+     "title": ("We couldn't find this picture", "Không tìm thấy bức tranh này"),
+     "text": ("It may have been removed from the library or deleted.", "Có thể tranh đã được gỡ khỏi thư viện hoặc đã bị xoá.")},
+   "login-required": {
+     "title": ("Sign in to open this picture", "Đăng nhập để mở bức tranh này"),
+     "text": ("This photo is saved in your account, so only you can open it.", "Ảnh này được lưu trong tài khoản của bạn nên chỉ bạn mở được.")},
+   "load-failed": {
+     "title": ("The picture didn't load", "Chưa tải được bức tranh"),
+     "text": ("Check your internet connection and try again.", "Bạn kiểm tra kết nối mạng rồi thử lại nhé.")},
+   "no-config": {
+     "title": ("No puzzle yet", "Chưa có ván chơi nào"),
+     "text": ("Choose a picture to start a new puzzle.", "Chọn một bức tranh để bắt đầu ván mới.")},
+   "no-source": {
+     "title": ("Choose a picture first", "Hãy chọn một bức tranh trước"),
+     "text": ("Pick a painting from the library or use one of your photos.", "Chọn một bức trong thư viện hoặc dùng ảnh của bạn.")},
+   "actions": {"library": ("Go to the library", "Đến thư viện"), "retry": ("Try again", "Thử lại"), "login": ("Sign in", "Đăng nhập")}},
  "notFound": {"title": ("This page fell apart.", "Trang này đã vỡ vụn."), "home": ("Back home", "Về trang chủ")},
  "me": {
    "title": ("My Legart", "Legart của tôi"), "saved": ("Saved.", "Đã lưu."), "synced": ("{n} games copied to your account.", "Đã chép {n} ván vào tài khoản."),

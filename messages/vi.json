@@ -19,8 +19,9 @@
     "subtitle": "Kiệt tác và ảnh của bạn được cắt thành mảnh ghép — ghép lại thật nhanh trước đồng hồ.",
     "ctaLibrary": "Thư viện Phục Hưng",
     "ctaUpload": "Dùng ảnh của tôi",
+    "badge": "Sân chơi sáng tạo",
     "featured": "Kiệt tác",
-    "seeAll": "Xem cả 20 tranh",
+    "seeAll": "Xem cả {count} tranh",
     "how1": "Chọn một bức tranh hoặc tải ảnh lên. Giữ nguyên ảnh gốc hoặc đổi sang pixel art.",
     "how2": "Chọn số mảnh, mảnh vuông hay jigsaw và độ khó. Rồi đua với đồng hồ.",
     "how3": "Trả lời quiz nghệ thuật, chia sẻ thành tích và thách đấu bạn bè.",
@@ -32,7 +33,9 @@
   },
   "library": {
     "title": "Thư viện Phục Hưng",
-    "subtitle": "20 kiệt tác thuộc phạm vi công cộng, mỗi tranh có bộ câu hỏi riêng.",
+    "subtitle": "{count} kiệt tác thuộc phạm vi công cộng, mỗi tranh có bộ câu hỏi riêng.",
+    "unavailable": "Tranh đang được cập nhật",
+    "unavailableHint": "Bạn chọn tranh khác nhé",
     "difficulty": {
       "easy": "Nhẹ nhàng",
       "medium": "Vừa phải",
@@ -59,13 +62,6 @@
     "saving": "Đang lưu…"
   },
   "setup": {
-    "noSource": "Hãy chọn một bức tranh trong thư viện trước.",
-    "error": {
-      "missing-library-image": "Máy chủ chưa tải bức tranh này. Quản trị viên cần chạy:",
-      "not-found": "Không tìm thấy ảnh.",
-      "login-required": "Đăng nhập để mở ảnh lưu trong tài khoản.",
-      "load-failed": "Không tải được ảnh."
-    },
     "gridInfo": "{rows} × {cols} = {pieces} mảnh · {w} × {h} ô màu",
     "gridInfoPhoto": "{rows} × {cols} = {pieces} mảnh",
     "style": "Kiểu tranh",
@@ -120,13 +116,6 @@
     "zoomIn": "Phóng to",
     "notYet": "Chưa đúng hết — cố lên!",
     "leaveConfirm": "Rời ván chơi? Bạn có thể chơi tiếp sau, nhưng ván này sẽ không được xếp hạng.",
-    "errors": {
-      "no-config": "Chưa thiết lập ván chơi. Hãy chọn ảnh trước.",
-      "missing-library-image": "Máy chủ chưa tải bức tranh này. Quản trị viên cần chạy:",
-      "not-found": "Không tìm thấy ảnh.",
-      "login-required": "Đăng nhập để mở ảnh lưu trong tài khoản.",
-      "load-failed": "Không tải được ván chơi."
-    },
     "home": "Trang chủ",
     "quizTitle": "Câu đố nghệ thuật",
     "back": "Thoát",
@@ -241,6 +230,40 @@
     "public": "Thử thách và link chia sẻ là công khai: ai có link đều xem được ảnh, tên hiển thị và thời gian của bạn.",
     "delete": "Bạn có thể xoá ảnh bất kỳ lúc nào và xoá tài khoản (kèm toàn bộ dữ liệu) ở trang “Tôi”.",
     "analytics": "Trang này không dùng quảng cáo hay cookie theo dõi."
+  },
+  "loading": {
+    "text": "Đang chuẩn bị tranh ghép…"
+  },
+  "problems": {
+    "missing-library-image": {
+      "title": "Bức tranh này đang được cập nhật",
+      "text": "Tranh sẽ sớm quay lại. Trong lúc chờ, bạn chọn một bức khác trong thư viện nhé."
+    },
+    "not-found": {
+      "title": "Không tìm thấy bức tranh này",
+      "text": "Có thể tranh đã được gỡ khỏi thư viện hoặc đã bị xoá."
+    },
+    "login-required": {
+      "title": "Đăng nhập để mở bức tranh này",
+      "text": "Ảnh này được lưu trong tài khoản của bạn nên chỉ bạn mở được."
+    },
+    "load-failed": {
+      "title": "Chưa tải được bức tranh",
+      "text": "Bạn kiểm tra kết nối mạng rồi thử lại nhé."
+    },
+    "no-config": {
+      "title": "Chưa có ván chơi nào",
+      "text": "Chọn một bức tranh để bắt đầu ván mới."
+    },
+    "no-source": {
+      "title": "Hãy chọn một bức tranh trước",
+      "text": "Chọn một bức trong thư viện hoặc dùng ảnh của bạn."
+    },
+    "actions": {
+      "library": "Đến thư viện",
+      "retry": "Thử lại",
+      "login": "Đăng nhập"
+    }
   },
   "notFound": {
     "title": "Trang này đã vỡ vụn.",

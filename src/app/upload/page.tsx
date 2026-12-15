@@ -83,7 +83,7 @@ export default function UploadPage() {
 
   return (
     <div className="mx-auto max-w-xl space-y-4">
-      <h1 className="text-2xl font-extrabold">{t("title")}</h1>
+      <h1 className="text-2xl font-bold">{t("title")}</h1>
       <p className="text-sm muted">{t("privacy")}</p>
 
       <label className="card flex cursor-pointer flex-col items-center gap-2 p-6 text-center">

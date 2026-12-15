@@ -8,7 +8,7 @@ export default async function CreditsPage() {
   const locale = (await getLocale()) as "en" | "vi";
   return (
     <div className="mx-auto max-w-2xl space-y-4">
-      <h1 className="text-2xl font-extrabold">{t("title")}</h1>
+      <h1 className="text-2xl font-bold">{t("title")}</h1>
       <p className="text-sm">{t("intro")}</p>
       <ul className="space-y-2">
         {ARTWORKS.map((a) => (

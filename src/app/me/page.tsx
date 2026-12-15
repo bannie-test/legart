@@ -89,7 +89,7 @@ export default function MePage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <h1 className="text-2xl font-extrabold">{t("title")}</h1>
+      <h1 className="text-2xl font-bold">{t("title")}</h1>
 
       <section className="card space-y-3 p-4">
         {config.supabaseUrl ? (

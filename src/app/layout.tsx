@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Kalam, Patrick_Hand } from "next/font/google";
+import { Be_Vietnam_Pro, Mali } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Providers } from "@/components/Providers";
@@ -7,16 +7,20 @@ import { Header } from "@/components/Header";
 import { backendEnabled, getPublicConfig } from "@/lib/config";
 import "./globals.css";
 
-const kalam = Kalam({
-  subsets: ["latin"],
-  weight: ["700"],
+// Both fonts ship full Vietnamese glyphs (precomposed letters and stacked tone marks).
+// Mali: hand-drawn feel for headings and buttons. Be Vietnam Pro: designed for Vietnamese, easy to read in long text.
+const heading = Mali({
+  subsets: ["latin", "latin-ext", "vietnamese"],
+  weight: ["500", "600", "700"],
   variable: "--font-heading",
+  display: "swap",
 });
 
-const patrickHand = Patrick_Hand({
-  subsets: ["latin"],
-  weight: ["400"],
+const body = Be_Vietnam_Pro({
+  subsets: ["latin", "latin-ext", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-body",
+  display: "swap",
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -36,7 +40,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#c91a09",
+  themeColor: "#ff7a59",
 };
 
 export default async function RootLayout({
@@ -49,7 +53,7 @@ export default async function RootLayout({
   const cfg = getPublicConfig();
   return (
     <html lang={locale}>
-      <body className={`${kalam.variable} ${patrickHand.variable} antialiased`}>
+      <body className={`${heading.variable} ${body.variable} antialiased`}>
         <NextIntlClientProvider>
           <Providers config={{ ...cfg, backend: backendEnabled() }}>
             <Header />

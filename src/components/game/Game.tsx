@@ -2,6 +2,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { FriendlyProblem } from "../FriendlyProblem";
 import { useApp } from "../Providers";
 import { useL10n } from "../useL10n";
 import { getArtwork } from "@/content/artworks";
@@ -584,21 +585,7 @@ export function Game() {
   }
 
   // ------------------------------------------------------------------ render
-  if (phase === "error") {
-    return (
-      <div className="card mx-auto mt-10 max-w-md p-6 text-center">
-        <p className="font-semibold">{t(`errors.${error ?? "load-failed"}`)}</p>
-        {error === "missing-library-image" && (
-          <pre className="mt-3 rounded bg-black/5 p-2 text-xs">
-            npm run library:fetch
-          </pre>
-        )}
-        <button className="btn mt-4" onClick={() => router.push("/")}>
-          {t("home")}
-        </button>
-      </div>
-    );
-  }
+  if (phase === "error") return <FriendlyProblem code={error ?? "load-failed"} />;
 
   if (phase === "result" && result && cfg && assets.current) {
     return (
@@ -621,7 +608,7 @@ export function Game() {
   if (phase === "quiz") {
     return (
       <div className="min-h-dvh pt-6" style={{ background: "var(--bg)" }}>
-        <h1 className="text-center text-2xl font-extrabold">
+        <h1 className="text-center text-2xl font-bold">
           {t("quizTitle")}
         </h1>
         <Quiz items={quizItems} onDone={finishWithQuiz} />

@@ -2,6 +2,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { FriendlyProblem } from "./FriendlyProblem";
 import { useApp } from "./Providers";
 import { useL10n } from "./useL10n";
 import { getArtwork } from "@/content/artworks";
@@ -158,14 +159,8 @@ export function SetupForm() {
     router.push("/play");
   }
 
-  if (!source) return <p className="mt-8 text-center">{t("noSource")}</p>;
-  if (error)
-    return (
-      <div className="card mx-auto mt-8 max-w-lg p-6 text-center">
-        <p className="font-semibold">{t(`error.${error}`)}</p>
-        {error === "missing-library-image" && <pre className="mt-3 rounded bg-black/5 p-2 text-xs">npm run library:fetch</pre>}
-      </div>
-    );
+  if (!source) return <FriendlyProblem code="no-source" />;
+  if (error) return <FriendlyProblem code={error} />;
 
   const art = source.kind === "library" ? getArtwork(source.id) : undefined;
   const big = p.pieces > (p.shape === "jigsaw" ? 64 : 100);
@@ -173,7 +168,7 @@ export function SetupForm() {
   return (
     <div className="grid gap-6 md:grid-cols-[1fr_1fr]">
       <div>
-        <h1 className="text-2xl font-extrabold">{res ? tx(res.title) : "…"}</h1>
+        <h1 className="text-2xl font-bold">{res ? tx(res.title) : "…"}</h1>
         {art && <p className="text-sm muted">{art.artist} · {art.year} · {tx(art.museum)}</p>}
         <div ref={previewRef} className={`mt-3 overflow-hidden rounded-xl ${rendering ? "opacity-60" : ""}`} style={{ aspectRatio: `${cols} / ${rows}`, background: "var(--surface-2)" }} />
         <p className="mt-2 text-xs muted">

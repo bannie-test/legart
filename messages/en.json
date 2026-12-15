@@ -19,8 +19,9 @@
     "subtitle": "Masterpieces and your own photos cut into jigsaw pieces — piece them back together against the clock.",
     "ctaLibrary": "Renaissance library",
     "ctaUpload": "Use my photo",
+    "badge": "Creative playground",
     "featured": "Masterpieces",
-    "seeAll": "See all 20",
+    "seeAll": "See all {count}",
     "how1": "Pick a painting or upload a photo. Keep it as it is, or turn it into pixel art.",
     "how2": "Choose pieces, square or jigsaw, and a difficulty. Then race the clock.",
     "how3": "Answer the art quiz, share your time and challenge friends.",
@@ -32,7 +33,9 @@
   },
   "library": {
     "title": "Renaissance library",
-    "subtitle": "20 public-domain masterpieces, each with its own quiz.",
+    "subtitle": "{count} public-domain masterpieces, each with its own quiz.",
+    "unavailable": "Coming back soon",
+    "unavailableHint": "Pick another painting for now",
     "difficulty": {
       "easy": "Relaxed",
       "medium": "Medium",
@@ -59,13 +62,6 @@
     "saving": "Saving…"
   },
   "setup": {
-    "noSource": "Pick a painting from the library first.",
-    "error": {
-      "missing-library-image": "This painting has not been downloaded on the server yet. The site owner needs to run:",
-      "not-found": "Picture not found.",
-      "login-required": "Sign in to open pictures saved in your account.",
-      "load-failed": "The picture could not be loaded."
-    },
     "gridInfo": "{rows} × {cols} = {pieces} pieces · {w} × {h} cells",
     "gridInfoPhoto": "{rows} × {cols} = {pieces} pieces",
     "style": "Picture style",
@@ -120,13 +116,6 @@
     "zoomIn": "Zoom in",
     "notYet": "Not quite right yet — keep going!",
     "leaveConfirm": "Leave the puzzle? You can continue later, but it will no longer count for rankings.",
-    "errors": {
-      "no-config": "No puzzle was set up. Pick a picture first.",
-      "missing-library-image": "This painting has not been downloaded on the server yet. The site owner needs to run:",
-      "not-found": "Picture not found.",
-      "login-required": "Sign in to open pictures saved in your account.",
-      "load-failed": "The puzzle could not be loaded."
-    },
     "home": "Home",
     "quizTitle": "Art quiz",
     "back": "Leave",
@@ -241,6 +230,40 @@
     "public": "Challenges and share links are public: anyone with the link can see the picture, your display name and your time.",
     "delete": "You can delete photos at any time and delete your account (with all data) from the “Me” page.",
     "analytics": "This site uses no advertising or tracking cookies."
+  },
+  "loading": {
+    "text": "Getting your puzzle ready…"
+  },
+  "problems": {
+    "missing-library-image": {
+      "title": "This painting is being touched up",
+      "text": "It will be back soon. In the meantime, pick another one from the library."
+    },
+    "not-found": {
+      "title": "We couldn't find this picture",
+      "text": "It may have been removed from the library or deleted."
+    },
+    "login-required": {
+      "title": "Sign in to open this picture",
+      "text": "This photo is saved in your account, so only you can open it."
+    },
+    "load-failed": {
+      "title": "The picture didn't load",
+      "text": "Check your internet connection and try again."
+    },
+    "no-config": {
+      "title": "No puzzle yet",
+      "text": "Choose a picture to start a new puzzle."
+    },
+    "no-source": {
+      "title": "Choose a picture first",
+      "text": "Pick a painting from the library or use one of your photos."
+    },
+    "actions": {
+      "library": "Go to the library",
+      "retry": "Try again",
+      "login": "Sign in"
+    }
   },
   "notFound": {
     "title": "This page fell apart.",

@@ -36,7 +36,7 @@ export default function LeaderboardPage() {
   );
   return (
     <div className="mx-auto max-w-2xl space-y-4">
-      <h1 className="text-2xl font-extrabold">{t("title")}</h1>
+      <h1 className="text-2xl font-bold">{t("title")}</h1>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         <div className="col-span-2 sm:col-span-3">{sel("artwork", ARTWORKS.map((a) => ({ v: a.id, label: tx(a.title) })))}</div>
         {sel("pieces", PIECE_OPTIONS.map((n) => ({ v: String(n), label: `${n} ${t("pieces")}` })))}

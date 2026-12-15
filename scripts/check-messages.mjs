@@ -16,7 +16,7 @@ for (const f of files) {
       const dyn = key.includes("${");
       if (dyn) key = key.slice(0, key.indexOf("${")).replace(/\.$/, "");
       for (const loc of ["en", "vi"]) {
-        const val = get(msgs[loc], `${ns}.${key}`);
+        const val = get(msgs[loc], key ? `${ns}.${key}` : ns);
         if (val === undefined || (!dyn && typeof val !== "string")) { console.log(`${loc}: missing ${ns}.${key} (${f})`); bad++; }
       }
     }

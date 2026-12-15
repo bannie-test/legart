@@ -37,7 +37,7 @@ function Login() {
 
   return (
     <div className="mx-auto max-w-sm space-y-4 pt-4">
-      <h1 className="text-2xl font-extrabold">{t("title")}</h1>
+      <h1 className="text-2xl font-bold">{t("title")}</h1>
       <p className="text-sm muted">{t("why")}</p>
       <button className="btn w-full" onClick={() => oauth("google")}>{t("google")}</button>
       <button className="btn w-full" onClick={() => oauth("facebook")}>{t("facebook")}</button>

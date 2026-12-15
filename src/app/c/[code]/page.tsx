@@ -5,6 +5,7 @@ import { backendEnabled } from "@/lib/config";
 import { challengeBoard, challengeImageUrl, getChallenge } from "@/lib/server/data";
 import { formatTime } from "@/lib/puzzle/scoring";
 import { PlayChallenge } from "@/components/PlayChallenge";
+import { ArtThumb } from "@/components/ArtThumb";
 
 type Props = { params: Promise<{ code: string }> };
 
@@ -26,6 +27,7 @@ export default async function ChallengePage({ params }: Props) {
   const { code } = await params;
   const t = await getTranslations("challenge");
   const ts = await getTranslations("setup");
+  const tl = await getTranslations("library");
   const locale = (await getLocale()) as "en" | "vi";
   if (!backendEnabled()) return <p className="mt-10 text-center">{t("noBackend")}</p>;
   const c = await getChallenge(code.toUpperCase());
@@ -36,11 +38,19 @@ export default async function ChallengePage({ params }: Props) {
   return (
     <div className="mx-auto max-w-xl space-y-4">
       <div className="text-sm font-semibold uppercase tracking-widest" style={{ color: "var(--accent)" }}>{t("title")} · {c.code}</div>
-      <h1 className="text-2xl font-extrabold">{c.title[locale] || t("untitled")}</h1>
+      <h1 className="text-2xl font-bold">{c.title[locale] || t("untitled")}</h1>
       <p className="text-sm muted">
         {c.rows * c.cols} {t("pieces")} · {ts(`shapes.${c.shape}`)} · {ts(`modes.${c.mode}`)} · {ts(`previews.${c.preview}`)}
       </p>
-      {img && <img src={img} alt="" className="max-h-72 w-full rounded-xl object-contain" style={{ background: "var(--surface-2)" }} />}
+      {img && (
+        <ArtThumb
+          src={img}
+          alt={c.title[locale]}
+          className="max-h-72 w-full rounded-xl !object-contain"
+          fallbackLabel={tl("unavailable")}
+          fallbackHint={tl("unavailableHint")}
+        />
+      )}
       {expired ? (
         <p className="card p-4 text-center font-semibold">{t("expired")}</p>
       ) : (
